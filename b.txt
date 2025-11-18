@@ -1,0 +1,22 @@
+products 
+db.products.insertMany([{pid:1, name:"Laptop", warranty:"1 year", brand:"HP", rating:4}, {pid:2, name:"Phone", warranty:"6 months", brand:"Samsung", rating:5}, {pid:3, name:"TV", warranty:"1 year", brand:"Sony", rating:5}, {pid:4, name:"Watch", warranty:"2 years", brand:"Boat", rating:3}, {pid:5, name:"Shoes", warranty:"1 year", brand:"Nike", rating:4}])
+
+customers
+db.customers.insertMany([{cid:1, name:"Amit", city:"Pune", billamt:55000, date:"15/08/2023"}, {cid:2, name:"Shreya", city:"Mumbai", billamt:80000, date:"15/08/2023"}, {cid:3, name:"Raj", city:"Nashik", billamt:40000, date:"12/08/2023"}, {cid:4, name:"Riya", city:"Pune", billamt:60000, date:"15/08/2023"}, {cid:5, name:"Yash", city:"Pune", billamt:30000, date:"13/08/2023"}])
+
+3) Queries
+a) List the products with warranty = 1 year
+
+db.products.find({warranty:"1 year"})
+
+b) List the customers who made a purchase on 15/08/2023
+
+db.customers.find({date:"15/08/2023"})
+
+c) List the products having highest rating
+
+db.products.find().sort({rating:-1}).limit(1)
+
+d) List the customers of city Pune having bill amount > 50000
+
+db.customers.find({city:"Pune", billamt:{$gt:50000}})
